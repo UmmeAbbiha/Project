@@ -5,6 +5,7 @@ function Detail() {
   const { id } = useParams();
   const [character, setCharacter] = useState(null);
   const [status, setStatus] = useState("loading");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -28,10 +29,18 @@ function Detail() {
       });
 
     return () => controller.abort();
-  }, [id]);
+  }, [id, retryCount]);
 
   if (status === "loading") return <p>Loading character...</p>;
-  if (status === "error") return <p>Something went wrong. Please try again.</p>;
+
+  if (status === "error")
+    return (
+      <div>
+        <p>Something went wrong.</p>
+        <button onClick={() => setRetryCount((c) => c + 1)}>Retry</button>
+      </div>
+    );
+
   if (!character) return <p>Character not found.</p>;
 
   return (
