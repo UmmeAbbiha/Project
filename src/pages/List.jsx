@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 function List() {
   const [characters, setCharacters] = useState([]);
   const [status, setStatus] = useState("loading");
   const [retryCount, setRetryCount] = useState(0);
+  const headingRef = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
     setStatus("loading");
 
-   fetch("https://rickandmortyapi.com/api/character", {
+    fetch("https://rickandmortyapi.com/api/character", {
       signal: controller.signal,
     })
       .then((res) => {
@@ -30,6 +31,10 @@ function List() {
     return () => controller.abort();
   }, [retryCount]);
 
+  useEffect(() => {
+    if (status !== "loading") headingRef.current?.focus();
+  }, [status]);
+
   if (status === "loading") return <p>Loading characters...</p>;
 
   if (status === "error")
@@ -44,11 +49,16 @@ function List() {
 
   return (
     <div>
-      <h1>Characters</h1>
-      <ul>
+      <h1 ref={headingRef} tabIndex={-1} style={{ outline: "none" }}>Characters</h1>
+      <ul style={{ listStyle: "none", padding: 0 }}>
         {characters.map((char) => (
-          <li key={char.id}>
-            <Link to={`/list/${char.id}`}>{char.name} — {char.species}</Link>
+          <li key={char.id} style={{ margin: "0.5rem 0" }}>
+            <Link
+              to={`/list/${char.id}`}
+              style={{ display: "inline-block", padding: "0.5rem 0" }}
+            >
+              {char.name} — {char.species}
+            </Link>
           </li>
         ))}
       </ul>

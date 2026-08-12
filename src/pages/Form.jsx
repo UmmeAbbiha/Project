@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function Form() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | pending | success
+  const [status, setStatus] = useState("idle");
+  const headingRef = useRef(null);
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
 
   function validate() {
     const newErrors = {};
@@ -25,8 +30,6 @@ function Form() {
     if (Object.keys(newErrors).length > 0) return;
 
     setStatus("pending");
-
-    // Simulate a submit request
     setTimeout(() => {
       setStatus("success");
     }, 1200);
@@ -38,9 +41,9 @@ function Form() {
 
   return (
     <div>
-      <h1>Form</h1>
+      <h1 ref={headingRef} tabIndex={-1} style={{ outline: "none" }}>Form</h1>
       <form onSubmit={handleSubmit}>
-        <div>
+        <div style={{ marginBottom: "1rem" }}>
           <label htmlFor="name">Name</label>
           <br />
           <input
@@ -48,11 +51,12 @@ function Form() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            style={{ minHeight: "44px", padding: "0.5rem", width: "100%", maxWidth: "300px" }}
           />
           {errors.name && <p style={{ color: "red" }}>{errors.name}</p>}
         </div>
 
-        <div>
+        <div style={{ marginBottom: "1rem" }}>
           <label htmlFor="email">Email</label>
           <br />
           <input
@@ -60,11 +64,16 @@ function Form() {
             type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            style={{ minHeight: "44px", padding: "0.5rem", width: "100%", maxWidth: "300px" }}
           />
           {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
         </div>
 
-        <button type="submit" disabled={status === "pending"}>
+        <button
+          type="submit"
+          disabled={status === "pending"}
+          style={{ minHeight: "44px", padding: "0.5rem 1.5rem" }}
+        >
           {status === "pending" ? "Submitting..." : "Submit"}
         </button>
       </form>

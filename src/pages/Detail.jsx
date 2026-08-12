@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 
 function Detail() {
@@ -6,6 +6,7 @@ function Detail() {
   const [character, setCharacter] = useState(null);
   const [status, setStatus] = useState("loading");
   const [retryCount, setRetryCount] = useState(0);
+  const headingRef = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,6 +32,10 @@ function Detail() {
     return () => controller.abort();
   }, [id, retryCount]);
 
+  useEffect(() => {
+    if (status !== "loading") headingRef.current?.focus();
+  }, [status]);
+
   if (status === "loading") return <p>Loading character...</p>;
 
   if (status === "error")
@@ -45,8 +50,16 @@ function Detail() {
 
   return (
     <div>
-      <img src={character.image} alt={character.name} width="200" />
-      <h1>{character.name}</h1>
+      <img
+        src={character.image}
+        alt={character.name}
+        width="200"
+        height="200"
+        loading="lazy"
+      />
+      <h1 ref={headingRef} tabIndex={-1} style={{ outline: "none" }}>
+        {character.name}
+      </h1>
       <p>Status: {character.status}</p>
       <p>Species: {character.species}</p>
       <p>Origin: {character.origin.name}</p>

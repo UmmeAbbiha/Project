@@ -2,12 +2,18 @@ import { Outlet, Link } from "react-router-dom";
 
 function Layout() {
   return (
-    <div>
-      <nav>
-        <Link to="/">Home</Link> | <Link to="/list">List</Link> | <Link to="/form">Form</Link>
-      </nav>
+    <div style={{ maxWidth: "800px", margin: "0 auto", padding: "1rem" }}>
+      <header>
+        <nav aria-label="Main navigation">
+          <Link to="/" style={{ marginRight: "1rem" }}>Home</Link>
+          <Link to="/list" style={{ marginRight: "1rem" }}>List</Link>
+          <Link to="/form">Form</Link>
+        </nav>
+      </header>
       <hr />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
     </div>
   );
 }
