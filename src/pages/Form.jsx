@@ -78,7 +78,7 @@ function Form() {
           style={{
             outline: "none",
             textAlign: "center",
-            color:  "#a084f5",
+            color: "#a084f5",
             letterSpacing: "2px",
             fontWeight: 400,
             textTransform: "uppercase",
@@ -88,7 +88,7 @@ function Form() {
           Favorite Character
         </h1>
 
-       <div
+        <div
           style={{
             background: "#1b2e35",
             border: "1px solid rgba(160, 132, 245, 0.3)",
@@ -107,7 +107,10 @@ function Form() {
                 id="name"
                 type="text"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setErrors((prev) => ({ ...prev, name: undefined }));
+                }}
                 style={inputStyle}
                 placeholder="Your name"
               />
@@ -125,7 +128,10 @@ function Form() {
                 id="email"
                 type="text"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setErrors((prev) => ({ ...prev, email: undefined }));
+                }}
                 style={inputStyle}
                 placeholder="you@example.com"
               />
@@ -143,7 +149,10 @@ function Form() {
                 id="character"
                 type="text"
                 value={character}
-                onChange={(e) => setCharacter(e.target.value)}
+                onChange={(e) => {
+                  setCharacter(e.target.value);
+                  setErrors((prev) => ({ ...prev, character: undefined }));
+                }}
                 style={inputStyle}
                 placeholder="e.g. Rick Sanchez"
               />
@@ -160,7 +169,10 @@ function Form() {
               <textarea
                 id="reason"
                 value={reason}
-                onChange={(e) => setReason(e.target.value)}
+                onChange={(e) => {
+                  setReason(e.target.value);
+                  setErrors((prev) => ({ ...prev, reason: undefined }));
+                }}
                 style={{ ...inputStyle, minHeight: "70px" }}
                 placeholder="Tell us a bit..."
               />
