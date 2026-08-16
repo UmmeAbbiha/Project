@@ -4,10 +4,6 @@ A multi-page React app that lets you browse Rick and Morty characters using a re
 
 Built as part of the CodingAtom Web Development Internship assessment.
 
-## Live Demo
-
-[Add your deployed link here if you have one, otherwise remove this section]
-
 ## Tech Stack
 
 - **React** (with Vite as the build tool)
